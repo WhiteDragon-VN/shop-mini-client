@@ -6,9 +6,9 @@ import { formatPrice } from "../src/utils/format.ts";
 import { filterProducts, getCategories,searchByPriceRange,groupByCategory, } from "../src/utils/product.ts";
 
 let cart: CartItem[] = [];
-cart = addToCart(cart, products[0]);      // Áo thun x1
-cart = addToCart(cart, products[0], 2);   // Áo thun x3
-cart = addToCart(cart, products[3]);      // Bình giữ nhiệt x1
+cart = addToCart(cart, products[0]);     
+cart = addToCart(cart, products[0], 2);   
+cart = addToCart(cart, products[3]);     
 console.log("Số sản phẩm:", countItems(cart));   // 4
 console.log("Tổng tiền:", formatPrice(calcTotal(cart))); // 635.000 đ
 
