@@ -477,3 +477,26 @@ main section + section {
   color: #dc2626;
   font-size: 18px;
 }
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.empty-cart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 0;
+}
+
+.cart-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 10px;
+}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Header from "./components/Header";
+import Banner from "./components/Banner";
 import SearchBar from "./components/SearchBar";
 import ProductList from "./components/ProductList";
 import CartPanel from "./components/CartPanel";
@@ -13,21 +14,23 @@ import type { CartItem } from "./utils/cart";
 import "./App.css";
 
 function App() {
-  // State: dữ liệu thay đổi theo thao tác của người dùng
   const [cart, setCart] = useState<CartItem[]>([]);
   const [keyword, setKeyword] = useState("");
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState<SortOrder | "">("");
+  const [inStockOnly, setInStockOnly] = useState(false);
   const [showCart, setShowCart] = useState(false);
 
-  // Giá trị suy ra từ state: tính lại mỗi lần render, không cần state riêng
-  const visibleProducts = filterProducts(products, {
+  const filteredByCriteria = filterProducts(products, {
     keyword,
     category: category || undefined,
     sort: sort || undefined,
   });
 
-  // Hàm xử lý sự kiện: luôn tạo mảng mới, không sửa trực tiếp state cũ
+  const visibleProducts = inStockOnly
+    ? filteredByCriteria.filter((p) => p.stock > 0)
+    : filteredByCriteria;
+
   const handleAdd = (product: Product) => {
     setCart((prev) => addToCart(prev, product));
     setShowCart(true);
@@ -41,18 +44,25 @@ function App() {
     setCart((prev) => removeFromCart(prev, productId));
   };
 
+  const handleClear = () => {
+    setCart([]);
+  };
+
   return (
     <>
       <Header cartCount={countItems(cart)} onCartClick={() => setShowCart(!showCart)} />
       <main>
+        <Banner />
         <SearchBar
           keyword={keyword}
           category={category}
           sort={sort}
+          inStockOnly={inStockOnly}
           categories={getCategories(products)}
           onKeywordChange={setKeyword}
           onCategoryChange={setCategory}
           onSortChange={setSort}
+          onInStockOnlyChange={setInStockOnly}
         />
         <ProductList title="Sản phẩm" items={visibleProducts} onAdd={handleAdd} />
       </main>
@@ -61,6 +71,7 @@ function App() {
           items={cart}
           onChangeQuantity={handleChangeQuantity}
           onRemove={handleRemove}
+          onClear={handleClear}
           onClose={() => setShowCart(false)}
         />
       )}

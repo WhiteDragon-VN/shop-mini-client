@@ -4,10 +4,12 @@ type Props = {
   keyword: string;
   category: string;
   sort: SortOrder | "";
+  inStockOnly: boolean;
   categories: string[];
   onKeywordChange: (value: string) => void;
   onCategoryChange: (value: string) => void;
   onSortChange: (value: SortOrder | "") => void;
+  onInStockOnlyChange: (value: boolean) => void;
 };
 
 export default function SearchBar(props: Props) {
@@ -19,7 +21,11 @@ export default function SearchBar(props: Props) {
         value={props.keyword}
         onChange={(e) => props.onKeywordChange(e.target.value)}
       />
-      <select value={props.category} onChange={(e) => props.onCategoryChange(e.target.value)}>
+
+      <select
+        value={props.category}
+        onChange={(e) => props.onCategoryChange(e.target.value)}
+      >
         <option value="">Tất cả danh mục</option>
         {props.categories.map((c) => (
           <option key={c} value={c}>
@@ -27,6 +33,7 @@ export default function SearchBar(props: Props) {
           </option>
         ))}
       </select>
+
       <select
         value={props.sort}
         onChange={(e) => props.onSortChange(e.target.value as SortOrder | "")}
@@ -35,6 +42,15 @@ export default function SearchBar(props: Props) {
         <option value="asc">Giá tăng dần</option>
         <option value="desc">Giá giảm dần</option>
       </select>
+
+      <label className="checkbox-label">
+        <input
+          type="checkbox"
+          checked={props.inStockOnly}
+          onChange={(e) => props.onInStockOnlyChange(e.target.checked)}
+        />
+        Chỉ hiện sản phẩm còn hàng
+      </label>
     </div>
   );
 }

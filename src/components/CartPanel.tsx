@@ -6,10 +6,17 @@ type Props = {
   items: CartItem[];
   onChangeQuantity: (productId: number, quantity: number) => void;
   onRemove: (productId: number) => void;
+  onClear: () => void;
   onClose: () => void;
 };
 
-export default function CartPanel({ items, onChangeQuantity, onRemove, onClose }: Props) {
+export default function CartPanel({
+  items,
+  onChangeQuantity,
+  onRemove,
+  onClear,
+  onClose,
+}: Props) {
   return (
     <aside className="cart-panel">
       <div className="cart-head">
@@ -20,31 +27,46 @@ export default function CartPanel({ items, onChangeQuantity, onRemove, onClose }
       </div>
 
       {items.length === 0 ? (
-        <p className="empty">Giỏ hàng đang trống.</p>
+        <div className="empty-cart">
+          <p className="empty">Giỏ hàng đang trống.</p>
+          <button className="btn" onClick={onClose}>
+            Tiếp tục mua sắm
+          </button>
+        </div>
       ) : (
-        <ul className="cart-list">
-          {items.map(({ product, quantity }) => (
-            <li key={product.id} className="cart-item">
-              <div>
-                <strong>{product.name}</strong>
-                <p>{formatPrice(product.price)}</p>
-              </div>
-              <div className="qty">
-                <button onClick={() => onChangeQuantity(product.id, quantity - 1)}>−</button>
-                <span>{quantity}</span>
-                <button
-                  onClick={() => onChangeQuantity(product.id, quantity + 1)}
-                  disabled={quantity >= product.stock}
-                >
-                  +
+        <>
+          <ul className="cart-list">
+            {items.map(({ product, quantity }) => (
+              <li key={product.id} className="cart-item">
+                <div>
+                  <strong>{product.name}</strong>
+                  <p>{formatPrice(product.price)}</p>
+                </div>
+                <div className="qty">
+                  <button onClick={() => onChangeQuantity(product.id, quantity - 1)}>
+                    −
+                  </button>
+                  <span>{quantity}</span>
+                  <button
+                    onClick={() => onChangeQuantity(product.id, quantity + 1)}
+                    disabled={quantity >= product.stock}
+                  >
+                    +
+                  </button>
+                </div>
+                <button className="link-btn" onClick={() => onRemove(product.id)}>
+                  Xóa
                 </button>
-              </div>
-              <button className="link-btn" onClick={() => onRemove(product.id)}>
-                Xóa
-              </button>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+
+          <div className="cart-actions">
+            <button className="link-btn" onClick={onClear}>
+              Xóa hết
+            </button>
+          </div>
+        </>
       )}
 
       <div className="cart-total">
